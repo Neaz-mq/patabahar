@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>পাতাবাহার</title>
+<meta name="claude:search" content="A small online library of classic Bengali literature with a warm cream, hand-made look. A wooden wall shelf holds books under a hanging plant; clicking one pulls it out, opens the cover and lets you read page by page with a paper page-turn sound. Includes Tagore's short stories and poems and Sukumar Ray's nonsense rhymes. Also called a virtual bookshelf, e-reader or digital pathagar.">
+<meta name="description" content="পাতাবাহার — বাংলা ক্লাসিকের একটি ছোট্ট অনলাইন পাঠাগার। তাক থেকে বই নিন, মলাট খুলুন, পাতা উল্টে পড়ুন। রবীন্দ্রনাথ ঠাকুর ও সুকুমার রায়ের লেখা, বিনামূল্যে।">
+<meta property="og:type" content="website">
+<meta property="og:title" content="পাতাবাহার — বাংলা বইয়ের ছোট্ট পাঠাগার">
+<meta property="og:description" content="তাক থেকে বই নিন, মলাট খুলুন, পাতা উল্টে পড়ুন। রবীন্দ্রনাথ ও সুকুমার রায়ের লেখা, সবার জন্য, বিনামূল্যে।">
+<meta property="og:image" content="og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3ebdb">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Tiro+Bangla:ital@0;1&family=Noto+Serif+Bengali:wght@400;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3ebdb;--bg2:#ebe0ca;--ink:#2e261d;--mute:#6f6353;--leaf:#3f5e3c;--leaf2:#6d8a5a;--clay:#b4643c;--paper:#fbf6ea;--wood:#8a5a36}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color:var(--ink);font:17px/1.65 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:"Tiro Bangla","Noto Serif Bengali",serif;font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}button{font:inherit;color:inherit}
+.band{padding-block:clamp(52px,7vw,104px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hand{font-family:"Galada","Tiro Bangla",serif;font-weight:400}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+::selection{background:rgba(109,138,90,.28)}
+.hero .txt>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .txt>:nth-child(2){animation-delay:.08s}.hero .txt>:nth-child(3){animation-delay:.18s}.hero .txt>:nth-child(4){animation-delay:.28s}.hero .txt>:nth-child(5){animation-delay:.38s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:10px max(5vw,18px);background:rgba(243,235,219,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(46,38,29,.08)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo span{font-size:27px;line-height:1;color:var(--leaf);padding-top:4px}
+.nav nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:999px}
+.nav nav a:hover{color:var(--ink);background:rgba(63,94,60,.08)}
+@media(max-width:600px){.nav nav a{padding:10px 8px;font-size:15px}.nav nav a.x{display:none}.nav .lg{display:none}}
+@media(min-width:601px){.nav .sm{display:none}}
+@media(max-width:370px){.nav{gap:8px}.logo span{font-size:24px}.nav nav a[href="#writers"]{display:none}}
+</style>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="পাতাবাহার, শুরুতে ফিরুন">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 27c0-8 1-14 7-20" fill="none" stroke="#3f5e3c" stroke-width="1.6" stroke-linecap="round"/><path d="M15.6 18c-5.5.6-9-2.6-9.6-8 5.4-.3 9 2.4 9.6 8z" fill="#6d8a5a"/><path d="M18.5 12.4c.4-4.6 3.4-7.6 8-8-.2 4.6-3.3 7.6-8 8z" fill="#3f5e3c"/><path d="M15.2 23.5c3.8-.2 6.6-2.4 7.2-6-3.7.2-6.5 2.3-7.2 6z" fill="#3f5e3c" opacity=".75"/></svg>
+    <span class="hand">পাতাবাহার</span>
+  </a>
+  <nav><a class="x" href="#top">তাক</a><a href="#books">বইগুলো</a><a href="#writers">লেখক</a><a href="#about"><span class="lg">পাঠাগারের কথা</span><span class="sm">সম্পর্কে</span></a></nav>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding-inline:max(5vw,18px);padding-block:clamp(28px,4vw,56px) clamp(40px,5vw,72px)}
+.hero.has3d{min-height:min(92vh,880px);display:flex;align-items:center}
+#three{display:none}
+.hero.has3d #three{display:block;position:absolute;inset:0;z-index:auto;opacity:0;transition:opacity 1.4s ease}
+.hero.has3d #three.live{opacity:1}
+#three canvas{display:block;width:100%;height:100%;outline:none;touch-action:pan-y}
+.hero.has3d::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,235,219,.92),rgba(243,235,219,.55) 30%,rgba(243,235,219,0) 52%),linear-gradient(0deg,var(--bg),rgba(243,235,219,0) 14%);pointer-events:none;z-index:0}
+.hero.has3d .wall{display:none}
+.hero.has3d .wrap{position:relative;z-index:1;width:100%;grid-template-columns:minmax(0,1fr);pointer-events:none}
+.hero.has3d .txt{max-width:min(500px,40vw);pointer-events:auto}
+.hero.has3d .txt h1{font-size:clamp(64px,7.4vw,124px)}
+.tip3{position:absolute;left:0;top:0;z-index:3;pointer-events:none;background:rgba(251,246,234,.96);border-radius:12px;padding:8px 14px;box-shadow:0 10px 30px -10px rgba(60,40,20,.45);opacity:0;transition:opacity .2s;max-width:230px;line-height:1.35}
+.tip3.on{opacity:1}
+.tip3 b{display:block;font:400 19px/1.3 "Tiro Bangla",serif}
+.tip3 span{font-size:13px;color:var(--mute)}
+.moods{position:absolute;right:max(5vw,18px);bottom:6%;z-index:2;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(251,246,234,.84);backdrop-filter:blur(6px);box-shadow:0 8px 24px -12px rgba(60,40,20,.45),inset 0 0 0 1px rgba(46,38,29,.07)}
+.moods button{display:flex;align-items:center;gap:6px;min-height:40px;padding:6px 13px;border:0;border-radius:999px;background:none;cursor:pointer;font-size:14px;color:#4a3f31;transition:background .25s,color .25s}
+.moods button:hover{background:rgba(63,94,60,.1)}
+.moods button[aria-pressed=true]{background:#3f5e3c;color:#f7f1e3}
+.hint3{position:absolute;right:max(5vw,18px);bottom:calc(6% + 60px);z-index:2;margin:0;font-size:22px;color:#6a5640;pointer-events:none;transition:opacity .6s}
+.hint3.gone{opacity:0}
+@media(max-width:1100px){.moods{right:50%;transform:translateX(50%);bottom:12px}.moods button{padding:6px 10px;font-size:13px}.hero.has3d .hint3{bottom:64px}.hero.has3d{flex-direction:column;align-items:stretch;min-height:0}.hero.has3d #three{position:relative;inset:auto;order:2;height:clamp(340px,58vh,540px);margin:18px calc(-1 * max(5vw,18px)) 0}.hero.has3d::after{display:none}.hero.has3d .wrap{grid-template-columns:minmax(0,1fr)}.hero.has3d .txt{max-width:640px;margin:0 auto;text-align:center}.hero.has3d .txt .say{margin-inline:auto}.hero.has3d .acts,.hero.has3d .facts{justify-content:center}.hint3{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;font-size:19px}}
+@media(max-width:360px){.moods button svg{display:none}}
+@media(max-width:1100px) and (orientation:landscape) and (max-height:520px){.hero.has3d #three{height:88vh}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead-in{color:var(--mute);margin:0 0 6px;font-size:16px}
+.hero h1{font-family:"Galada","Tiro Bangla",serif;font-size:clamp(64px,9vw,124px);line-height:1.05;color:var(--leaf);margin:0 0 6px;letter-spacing:.01em}
+.hero .say{font-family:"Tiro Bangla",serif;font-size:clamp(19px,2vw,23px);line-height:1.6;color:#4a3f31;max-width:26em;margin:8px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font-weight:600;font-size:16px}
+.btn.pri{background:var(--leaf);color:#f7f1e3;box-shadow:0 6px 18px rgba(63,94,60,.25)}
+.btn.pri:hover{background:#34502f}
+.btn.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(46,38,29,.25)}
+.btn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--mute);font-size:15px}
+.facts b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{text-align:center}.hero .say{margin-inline:auto}.acts,.facts{justify-content:center}}
+</style>
+
+<style>
+.wall{position:relative;height:clamp(420px,46vw,560px);border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#efe4cd,#e6d7bb 70%,#dcc9a8);box-shadow:inset 0 0 0 1px rgba(46,38,29,.06),inset 0 -40px 80px rgba(120,90,50,.12)}
+.sun{position:absolute;right:-6%;top:-10%;width:58%;height:96%;transform:skewX(-14deg);opacity:.55;background:linear-gradient(90deg,transparent 0 47%,rgba(120,90,50,.16) 47% 50%,transparent 50%),linear-gradient(transparent 0 48%,rgba(120,90,50,.16) 48% 51%,transparent 51%),linear-gradient(135deg,rgba(255,247,222,.95),rgba(255,244,214,.25));border-radius:6px;pointer-events:none}
+.leafshadow{position:absolute;right:6%;top:4%;width:38%;opacity:.12;pointer-events:none;filter:blur(3px)}
+.vine{position:absolute;left:3%;top:-4px;width:min(30%,180px);transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate;pointer-events:none;z-index:4}
+.vine2{left:auto;right:30%;width:min(16%,112px);animation-duration:9s;animation-delay:-3s}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.hook{position:absolute;top:0;width:2px;height:16px;background:#6b5338}
+.stage3d{position:absolute;left:0;right:0;bottom:15%;perspective:1300px;perspective-origin:50% 10%}
+.shelf3d{position:relative;margin:0 auto;width:min(92%,640px);transform-style:preserve-3d;transition:transform .5s ease-out}
+.row{display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:0 18px;transform-style:preserve-3d}
+.plank{position:relative;height:22px;border-radius:3px;background:linear-gradient(#a8744a,#8a5a36 40%,#6d4528);box-shadow:0 18px 26px -8px rgba(70,45,20,.45),inset 0 1px 0 rgba(255,230,190,.45)}
+.plank::before{content:"";position:absolute;inset:0;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(60,35,15,.0) 0 38px,rgba(60,35,15,.08) 38px 40px,rgba(60,35,15,0) 40px 90px);mix-blend-mode:multiply}
+.brk{position:absolute;top:22px;width:26px;height:26px;background:linear-gradient(135deg,#4a3826 50%,transparent 50%);opacity:.9}
+.bk{position:relative;flex:none;width:calc(var(--w) * var(--k,1));height:calc(var(--h) * var(--k,1));padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.3,.7,.3,1)}
+.bk>span{position:absolute}
+.sp{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:20px 0 44px;border-radius:3px 3px 2px 2px;box-shadow:5px 6px 12px -4px rgba(60,40,20,.45);
+ background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(255,255,255,.12) 26%,rgba(255,255,255,0) 52%,rgba(0,0,0,.34)),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.035) 2px 4px),var(--c)}
+.sp::before,.sp::after{content:"";position:absolute;left:4px;right:4px;height:6px;border-block:1px solid rgba(228,196,128,.8)}
+.sp::before{top:8px}.sp::after{bottom:32px}
+.t{writing-mode:vertical-rl;font:normal calc(16px * var(--k,1))/1 "Tiro Bangla",serif;color:#f2dfae;white-space:nowrap;overflow:hidden;flex:0 1 auto;min-height:0}
+.a{writing-mode:vertical-rl;font:normal 13px/1 "Hind Siliguri",sans-serif;color:rgba(242,223,174,.75);white-space:nowrap;flex:none;margin-top:8px}
+.orn{position:absolute;bottom:12px;left:50%;width:10px;height:10px;margin-left:-5px;border:1px solid rgba(228,196,128,.85);transform:rotate(45deg)}
+.tp{left:0;right:0;top:0;height:34px;transform-origin:top;transform:rotateX(-90deg);background:repeating-linear-gradient(#f4ead2 0 2px,#dccdab 2px 3px);box-shadow:inset 0 0 0 2px var(--c)}
+.sd{top:0;right:0;width:34px;height:100%;transform-origin:right;transform:rotateY(-90deg);background:linear-gradient(90deg,var(--c),#000 300%)}
+.bk:hover,.bk:focus-visible{transform:translateZ(30px) translateY(-14px)}
+.bk.lean{transform-origin:100% 100%;transform:rotate(-7deg) translateX(4px)}
+.bk.lean:hover,.bk.lean:focus-visible{transform:rotate(-3deg) translateZ(30px) translateY(-14px)}
+.deco{position:relative;flex:none;display:flex;align-items:flex-end;gap:12px;margin-left:16px}
+.stack i{display:block;height:calc(20px * var(--k,1));border-radius:2px;margin-top:1px;background:linear-gradient(rgba(255,255,255,.12),rgba(0,0,0,.25)),var(--c);box-shadow:inset 0 0 0 1px rgba(228,196,128,.35)}
+.pot{width:calc(92px * var(--k,1));display:block}
+.note{position:absolute;left:5%;bottom:2.5%;display:flex;align-items:center;gap:8px;color:#6a5640;font-size:clamp(19px,2vw,23px)}
+.note svg{transform:translateY(-12px)}
+@media(max-width:600px){.wall{--k:.78}.deco .stack{display:none}.note{left:50%;transform:translateX(-50%);white-space:nowrap}.note svg{display:none}}
+</style>
+<section class="hero" id="top">
+  <div id="three"><div class="tip3" id="tip3" aria-hidden="true"></div><p class="hint3 hand" aria-hidden="true">যেকোনো বইয়ে ক্লিক করুন</p>
+    <div class="moods" role="group" aria-label="ঘরের আলো বদলান">
+      <button type="button" data-mood="morning" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 11a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 13h14M8 2v2.5M3 5l1.5 1.5M13 5l-1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>সকাল</button>
+      <button type="button" data-mood="noon" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M13 3l-1.4 1.4M4.4 11.6L3 13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>দুপুর</button>
+      <button type="button" data-mood="dusk" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12a4 4 0 0 1 8 0" fill="currentColor"/><path d="M1 12.5h14M2 15h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>গোধূলি</button>
+      <button type="button" data-mood="night" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 10.8A5.5 5.5 0 0 1 6 2.2a5.8 5.8 0 1 0 7.8 7.6 5.4 5.4 0 0 1-2.3 1z" fill="currentColor"/></svg>রাত</button>
+    </div></div>
+  <div class="wrap">
+    <div class="txt">
+      <p class="lead-in">বাংলা ক্লাসিকের একটি ছোট্ট অনলাইন পাঠাগার</p>
+      <h1>পাতাবাহার</h1>
+      <p class="say">তাক থেকে একটা বই নামিয়ে নিন। মলাট খুলুন, পাতা উল্টান — ঠিক যেমন ছোটবেলায় দুপুরবেলা পড়তেন। রবীন্দ্রনাথ ঠাকুর আর সুকুমার রায়ের লেখা, সবার জন্য, বিনামূল্যে।</p>
+      <div class="acts">
+        <button class="btn pri" id="startRead" type="button">পড়া শুরু করুন</button>
+        <a class="btn sec" href="#books">কোন বইগুলো আছে</a>
+      </div>
+      <p class="facts" id="facts"></p>
+    </div>
+    <div class="wall" id="shelf" aria-label="বইয়ের তাক">
+      <div class="sun" aria-hidden="true"></div>
+      <svg class="leafshadow" viewBox="0 0 200 200" aria-hidden="true"><g fill="#3a2a18"><path d="M100 10c30 30 30 70 0 100-30-30-30-70 0-100z"/><path d="M60 70c35 5 55 35 50 70-35-5-55-35-50-70z"/><path d="M150 60c5 35-15 65-50 70-5-35 15-65 50-70z"/><path d="M40 140c30-10 60 5 70 35-30 10-60-5-70-35z"/><path d="M175 135c-10 30-40 45-70 35 10-30 40-45 70-35z"/></g></svg>
+      <svg class="vine" viewBox="0 0 300 260" aria-hidden="true">
+        <path d="M150 0c-4 40-30 60-40 100s10 70-6 110" fill="none" stroke="#5a6e45" stroke-width="2.2"/>
+        <path d="M150 0c10 30 40 50 46 90s-14 60 0 98" fill="none" stroke="#5a6e45" stroke-width="2"/>
+        <g fill="#4f7244"><path d="M118 70c-14-2-24 6-24 18 14 2 24-6 24-18z"/><path d="M112 120c12-8 26-4 30 8-12 8-26 4-30-8z"/><path d="M100 165c-14-2-24 6-24 18 14 2 24-6 24-18z"/><path d="M104 208c12-6 24-2 26 10-12 6-24 2-26-10z"/></g>
+        <g fill="#6d8a5a"><path d="M180 50c14 0 22 10 20 22-14 0-22-10-20-22z"/><path d="M196 104c-12 6-24 0-26-12 12-6 24 0 26 12z"/><path d="M188 148c14 0 22 10 20 22-14 0-22-10-20-22z"/><path d="M128 32c-10-6-20-2-22 8 10 6 20 2 22-8z"/><path d="M196 186c-10 6-22 2-24-8 10-6 22-2 24 8z"/></g>
+        <g fill="#3f5e3c"><path d="M140 20c-8 6-8 16 0 22 8-6 8-16 0-22z"/><path d="M92 236c-10-4-20 2-20 12 10 4 20-2 20-12z"/></g>
+      </svg>
+      <svg class="vine vine2" viewBox="0 0 150 200" aria-hidden="true">
+        <path d="M75 0c-6 40 14 70 2 110s6 60-4 86" fill="none" stroke="#5a6e45" stroke-width="2"/>
+        <g fill="#6d8a5a"><path d="M74 46c-12-4-22 2-22 14 12 4 22-2 22-14z"/><path d="M82 92c12-4 22 2 22 14-12 4-22-2-22-14z"/><path d="M74 140c-12-4-22 2-22 14 12 4 22-2 22-14z"/></g>
+        <g fill="#4f7244"><path d="M80 20c10-4 18 2 18 12-10 4-18-2-18-12z"/><path d="M76 180c10-4 18 2 18 12-10 4-18-2-18-12z"/></g>
+      </svg>
+      <div class="stage3d" id="stage">
+        <div class="shelf3d" id="shelf3d">
+          <div class="row" id="row"></div>
+          <div class="plank"></div>
+        </div>
+      </div>
+      <p class="note hand"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M3 26c10-2 22-8 34-20" fill="none" stroke="#6a5640" stroke-width="1.6" stroke-linecap="round"/><path d="M30 5l8 0-1 8" fill="none" stroke="#6a5640" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>যেকোনো বইয়ে ছুঁয়ে দেখুন</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.divider{display:flex;justify-content:center;opacity:.7}
+.sec-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:34px}
+.sec-h h2{font-size:clamp(34px,4.6vw,50px)}
+.sec-h p{margin:0;color:var(--mute);max-width:30em}
+.grp{font-size:24px;color:var(--mute);margin:0 0 16px}
+.cards+.grp{margin-top:40px}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding:20px;border-radius:18px;background:rgba(251,246,234,.75);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px -18px rgba(70,50,25,.4)}
+.mc{position:relative;width:112px;height:160px;border-radius:3px 7px 7px 3px;padding:9px;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.08) 7%,rgba(0,0,0,0) 13%,rgba(0,0,0,.15)),var(--c);box-shadow:3px 2px 0 -1px #f3e9d2,5px 4px 0 -2px #dfd1b1,8px 10px 18px -6px rgba(60,40,20,.5);cursor:pointer;border:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mc::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.26),rgba(255,255,255,0) 42%);opacity:0;transition:opacity .5s;pointer-events:none}
+.card:hover .mc,.mc:focus-visible{transform:perspective(700px) rotateY(-18deg) rotateX(4deg) translateY(-4px)}
+.card:hover .mc::after{opacity:1}
+.card{transition:transform .4s,box-shadow .4s}.card:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 18px 40px -20px rgba(70,50,25,.5)}
+.mc span{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(228,196,128,.8);color:#f0dcaa;text-align:center;padding:6px}
+.mc b{font:400 17px/1.25 "Tiro Bangla",serif}
+.mc small{font-size:13px;opacity:.85}
+.kind{display:inline-block;font-size:13px;color:var(--leaf);background:rgba(63,94,60,.1);padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.card h3{font-size:26px;margin-bottom:2px}
+.by{color:var(--mute);font-size:15px;margin:0 0 8px}
+.card p.d{margin:0 0 14px;font-size:16px;line-height:1.6}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.meta .tm{font-size:14px;color:var(--mute)}
+.read{min-height:44px;padding:9px 18px;border-radius:999px;border:0;background:var(--ink);color:#f7f1e3;cursor:pointer;font-weight:600;font-size:15px}
+.read:hover{background:var(--leaf)}
+.bar0{height:3px;border-radius:3px;background:rgba(46,38,29,.1);margin-top:12px;overflow:hidden}
+.bar0 i{display:block;height:100%;background:var(--clay)}
+@media(max-width:420px){.card{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px}.mc{width:84px;height:122px}.mc b{font-size:14px}}
+</style>
+<style>
+.quote{padding-block:clamp(20px,3vw,40px) clamp(36px,5vw,64px)}
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,60px);align-items:center}
+.qcard{position:relative;margin:0;padding:clamp(28px,4vw,52px) clamp(24px,4vw,56px);background:var(--paper);border-radius:4px;transform:rotate(-.6deg);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 24px 50px -30px rgba(70,50,25,.55),0 2px 6px rgba(70,50,25,.06)}
+.qcard::before{content:"";position:absolute;left:50%;top:-12px;width:120px;height:26px;transform:translateX(-50%) rotate(2deg);background:rgba(109,138,90,.38);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.qlabel{margin:0 0 12px;font-size:15px;color:var(--clay);font-weight:500}
+.qcard blockquote{margin:0;font:400 clamp(26px,3.4vw,42px)/1.45 "Tiro Bangla",serif;color:#2e261d;min-height:2.9em}
+.qcard blockquote::before{content:"“";display:block;font:400 72px/0.6 "Tiro Bangla",serif;color:var(--clay);opacity:.55;margin-bottom:10px}
+.qcard figcaption{margin-top:14px;color:var(--mute)}
+.qacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fern{width:clamp(120px,16vw,200px);opacity:.9}
+@media(max-width:760px){.qwrap{grid-template-columns:minmax(0,1fr)}.fern{display:none}}
+</style>
+<section class="quote" id="line" style="padding-inline:max(5vw,18px)">
+  <div class="wrap qwrap">
+    <figure class="qcard">
+      <p class="qlabel">আজকের লাইন</p>
+      <blockquote id="qtext"></blockquote>
+      <figcaption id="qsrc"></figcaption>
+      <div class="qacts"><button class="btn pri" id="qopen" type="button">বইটা খুলুন</button><button class="btn sec" id="qnext" type="button">আরেকটা লাইন</button></div>
+    </figure>
+    <svg class="fern" viewBox="0 0 200 300" aria-hidden="true"><path d="M100 295C98 220 104 140 120 20" fill="none" stroke="#5a6e45" stroke-width="2.2"/><g fill="#6d8a5a" opacity=".9"><path d="M101 270c-20-4-38-2-52 8 18 6 36 4 52-8z"/><path d="M102 250c20-6 38-6 54 2-18 8-36 8-54-2z"/><path d="M102 230c-22-6-40-4-56 6 20 6 38 4 56-6z"/><path d="M104 210c20-8 38-8 54 0-18 8-36 9-54 0z"/><path d="M104 190c-22-8-40-6-55 4 19 7 37 6 55-4z"/><path d="M106 170c20-9 37-9 52-2-17 9-35 10-52 2z"/><path d="M107 150c-20-8-36-7-50 2 17 7 34 6 50-2z"/><path d="M109 130c18-9 33-10 47-4-15 9-31 11-47 4z"/><path d="M110 110c-18-8-32-7-44 1 15 6 30 6 44-1z"/><path d="M113 90c16-9 29-10 41-5-13 9-27 11-41 5z"/><path d="M114 70c-15-7-27-6-37 1 12 6 25 5 37-1z"/><path d="M117 50c13-8 24-9 34-5-11 8-23 10-34 5z"/><path d="M118 32c-11-6-20-5-28 1 9 5 19 4 28-1z"/></g></svg>
+  </div>
+</section>
+
+<section class="band" id="books" style="padding-top:clamp(28px,4vw,56px)">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>তাকে যা আছে</h2>
+      <p>পাঁচটি বই — তিনটি গল্প, দুটি কবিতার বই। প্রতিটিই পূর্ণাঙ্গ লেখা, এক বসায় শেষ করার মতো।</p>
+    </div>
+    <h3 class="grp">গল্প</h3>
+    <div class="cards" id="cards"></div>
+    <h3 class="grp">কবিতা ও ছড়া</h3>
+    <div class="cards two" id="cards2"></div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg width="180" height="26" viewBox="0 0 180 26"><path d="M10 13h62M108 13h62" stroke="#8a7a60" stroke-width="1"/><path d="M90 3c6 4 6 16 0 20-6-4-6-16 0-20z" fill="#6d8a5a"/><path d="M90 13c-6-6-14-6-18 0 6 4 13 4 18 0zM90 13c6-6 14-6 18 0-6 4-13 4-18 0z" fill="#3f5e3c"/></svg></div>
+
+<style>
+.writers .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(24px,4vw,56px)}
+.wr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.mono{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:400 30px/1 "Galada",serif;color:#f7f1e3;padding-top:6px}
+.wr h3{font-size:30px}
+.yrs{display:inline-flex;gap:14px;flex-wrap:wrap;margin:4px 0 12px;font:400 22px/1.35 "Tiro Bangla","Noto Serif Bengali",serif;color:#7a3f22;letter-spacing:.03em}
+.yrs span{font:500 15px/1.4 "Hind Siliguri",sans-serif;color:var(--mute);letter-spacing:0;margin-right:5px}
+.wr p{margin:0 0 10px}
+.wr .on{color:var(--mute);font-size:15px}
+</style>
+<section class="band writers" id="writers">
+  <div class="wrap">
+    <div class="sec-h"><h2>যাঁদের লেখা</h2><p>দুজন লেখক, যাঁদের ছাড়া বাংলা ছেলেবেলা ভাবাই যায় না।</p></div>
+    <div class="grid">
+      <div class="wr">
+        <div class="mono" style="background:#3f5e3c" aria-hidden="true">র</div>
+        <div>
+          <h3>রবীন্দ্রনাথ ঠাকুর</h3>
+          <p class="yrs"><b style="font-weight:inherit"><span>জন্ম</span>১৮৬১</b><b style="font-weight:inherit"><span>মৃত্যু</span>১৯৪১</b></p>
+          <p>কবি, গল্পকার, গানের মানুষ। ১৯১৩ সালে সাহিত্যে নোবেল পান, এশিয়ার প্রথম মানুষ হিসেবে। বাংলাদেশ আর ভারত, দুই দেশের জাতীয় সংগীতই তাঁর লেখা। তাঁর হাতেই বাংলা ছোটগল্প পূর্ণতা পায় — কাবুলিওয়ালা, পোস্টমাস্টার, ছুটির মতো গল্পগুলো লেখা ১৮৯০-এর দশকে, পদ্মাপারের জমিদারি দেখাশোনার দিনগুলোতে।</p>
+          <p class="on" id="on-rabi"></p>
+        </div>
+      </div>
+      <div class="wr">
+        <div class="mono" style="background:#b4643c" aria-hidden="true">সু</div>
+        <div>
+          <h3>সুকুমার রায়</h3>
+          <p class="yrs"><b style="font-weight:inherit"><span>জন্ম</span>১৮৮৭</b><b style="font-weight:inherit"><span>মৃত্যু</span>১৯২৩</b></p>
+          <p>বাংলা ননসেন্স ছড়ার জাদুকর। বাবা উপেন্দ্রকিশোর রায়চৌধুরী, ছেলে সত্যজিৎ রায়। মারা যান মাত্র পঁয়ত্রিশ বছর বয়সে; তাঁর মৃত্যুর কয়েক দিন পরেই ১৯২৩ সালে বেরোয় ‘আবোল তাবোল’। হাঁসজারু, বকচ্ছপ আর রামগরুড়ের ছানারা আজও প্রতিটি বাঙালি শিশুর চেনা।</p>
+          <p class="on" id="on-sukumar"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(18px,3vw,40px);margin:8px 0 52px}
+.step svg{display:block;margin-bottom:12px}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{margin:0;color:#544838}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:34px;padding-top:36px;border-top:1px dashed rgba(46,38,29,.25)}
+.why h3{font-size:24px;margin-bottom:8px}
+.why p{margin:0;color:#3f3528}
+.why a{color:var(--leaf);text-underline-offset:3px}
+</style>
+<section class="band about" id="about">
+  <div class="wrap">
+    <div class="sec-h"><h2>পুরনো পাঠাগারের মতোই</h2><p>শুধু দরজাটা এখন সবসময় খোলা, আর বই ফেরত দেওয়ার তাড়া নেই।</p></div>
+    <div class="steps">
+      <div class="step">
+        <svg width="62" height="50" viewBox="0 0 62 50" aria-hidden="true"><rect x="2" y="42" width="58" height="6" rx="1" fill="#8a5a36"/><rect x="9" y="10" width="9" height="32" rx="1" fill="#6b2c2c"/><rect x="19" y="4" width="8" height="38" rx="1" fill="#3f5e3c"/><rect x="28" y="13" width="10" height="29" rx="1" fill="#2c3e5c"/><rect x="41" y="8" width="8" height="34" rx="1" fill="#9a6b2a" transform="rotate(8 45 42)"/></svg>
+        <h3>বই বেছে নিন</h3>
+        <p>তাক থেকে, নয়তো নিচের তালিকা থেকে। প্রতিটা বইয়ের পাশে লেখা আছে পড়তে মোটামুটি কতক্ষণ লাগবে।</p>
+      </div>
+      <div class="step">
+        <svg width="62" height="50" viewBox="0 0 62 50" aria-hidden="true"><path d="M31 11C23 5 11 5 3 8v34c8-3 20-3 28 3 8-6 20-6 28-3V8c-8-3-20-3-28 3z" fill="#fbf6ea" stroke="#8a7a60"/><path d="M31 11v34" stroke="#8a7a60"/><path d="M9 17h16M9 23h16M9 29h12M37 17h16M37 23h16M37 29h12" stroke="#b9a983" stroke-width="2"/></svg>
+        <h3>মলাট খুলুন</h3>
+        <p>বইটা তাক থেকে বেরিয়ে আসে, মলাট খুলে যায়। ভেতরে প্রথম পাতায় পাঠাগারের ছাপ।</p>
+      </div>
+      <div class="step">
+        <svg width="62" height="50" viewBox="0 0 62 50" aria-hidden="true"><path d="M7 7h22v36H7z" fill="#fbf6ea" stroke="#8a7a60"/><path d="M31 7c8 0 18 4 24 14-6 8-14 19-24 22z" fill="#efe4cd" stroke="#8a7a60"/><path d="M13 47h38" stroke="#b4643c" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>পাতা উল্টে পড়ুন</h3>
+        <p>পাতার কোণে ছুঁয়ে, তীর-চিহ্ন টিপে বা মোবাইলে আঙুল টেনে। কাগজের খসখসে শব্দও শুনবেন — না চাইলে বন্ধ করে দিন।</p>
+      </div>
+    </div>
+    <div class="why">
+      <div>
+        <h3>বিনামূল্যে কেন?</h3>
+        <p>বাংলাদেশের কপিরাইট আইনে লেখকের মৃত্যুর পর ৬০ বছর পর্যন্ত লেখার স্বত্ব থাকে। রবীন্দ্রনাথ মারা যান ১৯৪১ সালে, সুকুমার রায় ১৯২৩ সালে — তাঁদের লেখা এখন পাবলিক ডোমেইনে, মানে সবার। তাই এখানে কোনো টাকা লাগে না, কোনো খাতা খুলতে হয় না।</p>
+      </div>
+      <div>
+        <h3>লেখা কোথা থেকে?</h3>
+        <p>সব লেখা পুরনো মুদ্রিত সংস্করণের ভাষা আর বানান মেনে রাখা হয়েছে। মূল পাঠ মিলিয়ে দেখতে চাইলে <a href="https://bn.wikisource.org" target="_blank" rel="noopener">বাংলা উইকিসংকলন</a> খুলে দেখুন — সেখানে রবীন্দ্রনাথের গল্পগুচ্ছ আর আবোল তাবোল দুটোই আছে।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:30px max(5vw,18px) 36px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;color:var(--mute);font-size:15px}
+footer .hand{font-size:26px;color:var(--leaf)}
+</style>
+<footer><span><span class="hand">পাতাবাহার</span> &nbsp;·&nbsp; বাংলা বইয়ের প্রতি ভালোবাসা থেকে বানানো</span><span>সব লেখা পাবলিক ডোমেইনে · বিনামূল্যে পড়ুন</span></footer>
+
+<style>
+#ov{position:fixed;inset:0;z-index:50;display:none;background:rgba(232,222,201,0);transition:background .6s}
+#ov.on{display:block}#ov.dim{background:rgba(229,218,195,.985)}
+#ov::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(255,250,236,.9),transparent 70%);opacity:0;transition:opacity .6s;pointer-events:none}
+#ov.dim::before{opacity:1}
+.stage{position:absolute;inset:0;perspective:1800px;overflow:hidden}
+.fly{position:absolute;left:0;top:0;width:var(--W);height:var(--H);transform-style:preserve-3d;transition:transform 1s cubic-bezier(.32,.08,.2,1)}
+.fly>div{position:absolute;top:0;height:100%;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fly .fc{left:0;width:100%;transform:translateZ(calc(var(--t) / 2))}
+.fly .bc{left:0;width:100%;transform:rotateY(180deg) translateZ(calc(var(--t) / 2));background:var(--c);border-radius:3px}
+.fly .s2{width:var(--t);left:calc(50% - var(--t) / 2);transform:rotateY(-90deg) translateZ(calc(var(--W) / 2));background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(255,255,255,.12) 30%,rgba(0,0,0,.34)),var(--c)}
+.fly .pe{width:var(--t);left:calc(50% - var(--t) / 2);transform:rotateY(90deg) translateZ(calc(var(--W) / 2));background:repeating-linear-gradient(90deg,#f4ead2 0 2px,#dccdab 2px 3px)}
+.cv{position:absolute;inset:0;border-radius:3px 7px 7px 3px;padding:7%;background:linear-gradient(90deg,rgba(0,0,0,.32),rgba(255,255,255,.07) 6%,rgba(0,0,0,0) 12%,rgba(0,0,0,.16)),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,rgba(0,0,0,.03) 2px 4px),var(--c);box-shadow:inset 0 0 40px rgba(0,0,0,.3)}
+.cv .fr{height:100%;border:1.5px solid rgba(228,196,128,.85);outline:1px solid rgba(228,196,128,.45);outline-offset:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:10%;color:#f0dcaa}
+.cv b{font:400 clamp(26px,calc(var(--W) / 9),46px)/1.25 "Tiro Bangla",serif}
+.cv span{font-size:clamp(15px,calc(var(--W) / 24),19px);opacity:.88}
+.rd{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.rd.on{opacity:1;pointer-events:auto}
+.bar{display:flex;align-items:center;gap:8px;padding:10px max(16px,3vw);color:var(--ink)}
+.bar .ti{flex:1;min-width:0;line-height:1.25}
+.bar .ti b{display:block;font:400 21px/1.25 "Tiro Bangla",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .ti span{font-size:14px;color:var(--mute)}
+.ib{min-width:44px;height:44px;border-radius:999px;border:0;background:rgba(46,38,29,.07);cursor:pointer;display:grid;place-items:center;font-size:16px;padding:0 12px;color:var(--ink)}
+.ib:hover{background:rgba(46,38,29,.14)}
+.ib:disabled{opacity:.3;cursor:default}
+.ib svg{display:block}
+.desk{flex:1;display:grid;place-items:center;min-height:0;position:relative}
+.book{position:relative;display:flex;perspective:2200px}
+.book::before{content:"";position:absolute;inset:-9px -11px;border-radius:7px;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(0,0,0,0) 8%,rgba(0,0,0,0) 92%,rgba(0,0,0,.18)),var(--c);box-shadow:0 34px 60px -14px rgba(60,40,20,.55),0 8px 18px rgba(60,40,20,.2);z-index:-1}
+.pg{position:relative;width:var(--W);height:var(--H);background:var(--paper);color:#2f261b;overflow:hidden;padding:clamp(22px,calc(var(--W) * .09),50px) clamp(20px,calc(var(--W) * .09),46px) clamp(34px,calc(var(--W) * .11),58px)}
+.pg.l{border-radius:3px 0 0 3px;background:linear-gradient(90deg,#efe5cc,#faf4e6 10%,#f7f0e0 80%,#dccfb1)}
+.pg.r{border-radius:0 3px 3px 0;background:linear-gradient(90deg,#dccfb1,#f7f0e0 14%,#faf4e6 90%,#efe5cc)}
+.one .pg.r{border-radius:3px}
+.book .pg{-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
+.pc{height:100%;overflow:hidden;font:var(--fs)/1.85 "Noto Serif Bengali","Tiro Bangla",serif}
+.pc p{margin:0;text-indent:1.6em;text-align:justify}
+.pc p.cont{text-indent:0}
+.pc h3{font:400 1.55em/1.3 "Tiro Bangla",serif;text-align:center;margin:.2em 0 .25em;color:#3b2c1c}
+.pc h3::after{content:"";display:block;width:2.2em;height:1px;margin:.45em auto .7em;background:#b8a27a}
+.pc .st{margin:0 0 1em}
+.pc .l{padding-left:1em;text-indent:-1em}
+.pn{position:absolute;left:0;right:0;bottom:clamp(12px,4%,24px);text-align:center;font-size:13px;color:#8d7d63}
+.pg.ep{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.09) 0 22%,transparent 23%) 0 0/30px 30px,radial-gradient(circle at 70% 70%,rgba(0,0,0,.1) 0 22%,transparent 23%) 0 0/30px 30px,linear-gradient(90deg,rgba(0,0,0,.15),transparent 10%,transparent 88%,rgba(0,0,0,.22)),var(--c)}
+.exl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64%;background:#fbf6ea;color:#3b2c1c;text-align:center;padding:18px 12px;border:1px solid #b9a983;outline:4px double #b9a983;outline-offset:-9px;font-size:14px;line-height:1.5}
+.exl b{display:block;font:400 28px/1.3 "Galada",serif;margin:4px 0;color:#3f5e3c}
+.tt{height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.tt h3{font-size:2em;margin:0}.tt h3::after{display:none}
+.tt .ta{margin:0;font-size:1.05em;color:#5d4a33}
+.tt .ty{margin:0;font-size:.85em;color:#8d7d63}
+.tt .tlb{margin:auto 0 0;font:400 1.15em/1 "Galada",serif;color:#3f5e3c}
+.end{height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.end .fin{font:400 1.7em/1.2 "Tiro Bangla",serif;margin:0;text-indent:0}
+.end .sm{font-size:.88em;color:#6c5b43;text-indent:0;text-align:center;max-width:22em;margin:0}
+.end button{margin-top:10px;min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #b9a983;background:transparent;cursor:pointer;font:500 15px "Hind Siliguri",sans-serif;color:#3b2c1c}
+.end button:hover{background:#efe4cd}
+.leaf{position:absolute;top:0;width:var(--W);height:var(--H);transform-style:preserve-3d;transition:transform .82s cubic-bezier(.33,0,.2,1);z-index:4;will-change:transform}
+.leaf>div{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.leaf>.b{transform:rotateY(180deg)}
+.leaf .pg{position:absolute;inset:0;width:auto;height:auto}
+.leaf.go>div::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:sh .82s ease-in-out;z-index:3}
+.leaf.hl>.f::after,.leaf.hr>.b::after{background:linear-gradient(90deg,rgba(60,40,15,.3),rgba(255,250,235,.12) 45%,rgba(60,40,15,0) 70%)}
+.leaf.hl>.b::after,.leaf.hr>.f::after{background:linear-gradient(270deg,rgba(60,40,15,.3),rgba(255,250,235,.12) 45%,rgba(60,40,15,0) 70%)}
+@keyframes sh{0%,100%{opacity:0}50%{opacity:1}}
+.cast{position:absolute;top:0;width:var(--W);height:var(--H);pointer-events:none;z-index:3;opacity:0;animation:cast .82s ease-in-out}
+@keyframes cast{0%,100%{opacity:0}55%{opacity:1}}
+.inside{position:absolute;inset:0;border-radius:3px 0 0 3px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 20%),var(--c)}
+.edge{position:absolute;top:3px;bottom:3px;z-index:0;background:repeating-linear-gradient(90deg,#f1e7cf 0 1px,#d3c4a3 1px 2px);transition:width .5s}
+.el{right:100%;width:var(--ewl,3px);border-radius:2px 0 0 2px}.er{left:100%;width:var(--ewr,9px);border-radius:0 2px 2px 0}
+.ribbon{position:absolute;top:-7px;left:calc(var(--W) + 24px);width:13px;height:calc(100% + 36px);z-index:3;pointer-events:none;background:linear-gradient(90deg,#9a7430,#dcbc6c 45%,#b8913f 60%,#9a7430);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 10px),0 100%);filter:drop-shadow(1px 1px 1px rgba(0,0,0,.2))}
+.one .ribbon{left:24px}
+.hint{position:absolute;top:0;bottom:0;width:18%;z-index:5;border:0;background:none;cursor:pointer}
+.hint.prev{left:0}.hint.next{right:0}
+@media(max-height:539px){.bar{padding-block:4px}.bar .ti span{display:none}.foot{padding:4px 16px 8px}.book::before{inset:-6px -7px}}
+@media(max-width:380px){.bar{gap:4px;padding-inline:10px}.ib{min-width:40px;height:40px;padding:0 9px}.bar .ti b{font-size:18px}}
+.foot{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px 18px;color:var(--mute);font-size:15px}
+.prog{width:min(260px,38vw);height:3px;background:rgba(46,38,29,.12);border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--clay);transition:width .4s}
+#measure{position:fixed;left:-9999px;top:0;visibility:hidden}
+</style>
+<div id="ov" role="dialog" aria-modal="true" aria-label="বই পড়া">
+  <div class="stage">
+    <div class="fly" id="fly"><div class="fc" id="flyc"></div><div class="bc"></div><div class="s2"></div><div class="pe"></div></div>
+    <div class="rd" id="rd">
+      <div class="bar">
+        <div class="ti"><b id="rt"></b><span id="ra"></span></div>
+        <button class="ib" id="snd" aria-label="পাতার শব্দ বন্ধ করুন" aria-pressed="true"></button>
+        <button class="ib" id="fsm" aria-label="লেখা ছোট করুন">অ−</button>
+        <button class="ib" id="fsp" aria-label="লেখা বড় করুন">অ+</button>
+        <button class="ib" id="cls" aria-label="বই বন্ধ করুন"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="desk" id="desk">
+        <div class="book" id="bookv">
+          <i class="edge el" aria-hidden="true"></i><i class="edge er" aria-hidden="true"></i><i class="ribbon" aria-hidden="true"></i>
+          <div class="pg l" id="pl"></div>
+          <div class="pg r" id="pr"></div>
+          <button class="hint prev" id="hp" aria-label="আগের পাতা"></button>
+          <button class="hint next" id="hn" aria-label="পরের পাতা"></button>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="ib" id="bp" aria-label="আগের পাতা"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M17 7H2M7 1L1 7l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span id="pgno"></span>
+        <div class="prog"><i id="pbar"></i></div>
+        <button class="ib" id="bn" aria-label="পরের পাতা"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M1 7h15M11 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="measure"><div class="pg r" id="mpg"><div class="pc" id="mpc"></div></div></div>
+
+<script src="books.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="library3d.js"></script>
+<script>
+{
+const TX=window.BOOK_TEXT||{};
+const B=[
+ {id:'kabuli',t:'কাবুলিওয়ালা',a:'রবীন্দ্রনাথ ঠাকুর',sa:'রবীন্দ্রনাথ',au:'rabi',y:'প্রথম প্রকাশ ১৮৯২',kind:'গল্প',c:'#6b2c2c',w:50,h:262,d:'কলকাতার এক গলিতে পাঁচ বছরের মিনি আর কাবুলের মেওয়াওয়ালা রহমতের বন্ধুত্ব — বছরের পর বছর পেরিয়ে যে গল্প শেষ হয় এক বিয়ের সকালে।'},
+ {id:'postmaster',t:'পোস্টমাস্টার',a:'রবীন্দ্রনাথ ঠাকুর',sa:'রবীন্দ্রনাথ',au:'rabi',y:'প্রথম প্রকাশ ১৮৯১',kind:'গল্প',c:'#2c3e5c',w:46,h:250,d:'উলাপুর গ্রামে নতুন আসা শহুরে পোস্টমাস্টার আর অনাথ মেয়ে রতন। বর্ষার দুপুর, অক্ষর শেখা, আর না-বলা এক মায়ার গল্প।'},
+ {id:'chhuti',t:'ছুটি',a:'রবীন্দ্রনাথ ঠাকুর',sa:'রবীন্দ্রনাথ',au:'rabi',y:'প্রথম প্রকাশ ১৮৯২',kind:'গল্প',c:'#2d5550',w:42,h:240,lean:1,d:'নদীর ধারের দুরন্ত কিশোর ফটিককে মামা নিয়ে যান কলকাতায়। তারপর শুধু একটাই অপেক্ষা — কবে ছুটি হবে, কবে মায়ের কাছে ফেরা।'},
+ {id:'rabi',t:'নির্বাচিত কবিতা',a:'রবীন্দ্রনাথ ঠাকুর',sa:'রবীন্দ্রনাথ',au:'rabi',y:'রচনাকাল ১৮৯৪–১৯১০',kind:'কবিতা',poem:1,c:'#3f5e3c',w:58,h:276,d:'সোনার তরী, দুই বিঘা জমি, পুরাতন ভৃত্য, বীরপুরুষ আর গীতাঞ্জলির একটি গান — স্কুলের বইয়ে পড়া পাঁচটি কবিতা, আবার একসাথে।'},
+ {id:'abol',t:'আবোল তাবোল',a:'সুকুমার রায়',sa:'সুকুমার',au:'sukumar',y:'প্রথম প্রকাশ ১৯২৩',kind:'ছড়া',poem:1,c:'#9a6b2a',w:54,h:254,d:'হাঁসজারু, বাবুরাম সাপুড়ে, গোঁফচোর বড়বাবু আর শিবঠাকুরের দেশের একুশে আইন — আটটি ছড়া, যেগুলো পড়লে না হেসে থাকা কঠিন।'}
+].map(b=>({...b,text:TX[b.id]||''}));
+const ORN='<svg width="70" height="12" viewBox="0 0 70 12" aria-hidden="true"><path d="M2 6h24M44 6h24" stroke="currentColor" stroke-width="1"/><path d="M35 1c3 2 3 8 0 10-3-2-3-8 0-10z" fill="currentColor" opacity=".8"/><path d="M35 6c-3-3-7-3-9 0 3 2 6 2 9 0zM35 6c3-3 7-3 9 0-3 2-6 2-9 0z" fill="currentColor" opacity=".55"/></svg>';
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fontsReady=(()=>{try{return Promise.all(['400 17px "Noto Serif Bengali"','600 17px "Noto Serif Bengali"','400 20px "Tiro Bangla"','400 28px "Galada"'].map(f=>document.fonts.load(f,'বাংলা বই পাতা "—‘’!?;:,.')))}catch(e){return Promise.resolve()}})();
+const minutes=b=>Math.max(3,Math.round(b.text.split(/\s+/).length/(b.poem?110:150)));
+
+/* ---------- shelf ---------- */
+const row=$('row');
+const spine=b=>`<button class="bk${b.lean?' lean':''}" data-id="${b.id}" style="--w:${b.w}px;--h:${b.h}px;--c:${b.c}" aria-label="${b.t}, ${b.a} — পড়ুন"><span class="sp"><i class="t">${b.t}</i><i class="a">${b.sa}</i><i class="orn"></i></span><span class="tp"></span><span class="sd"></span></button>`;
+const POT='<svg class="pot" viewBox="0 0 92 120" aria-hidden="true"><g><path d="M46 70C40 50 22 40 8 44c6 16 22 24 38 26z" fill="#6d8a5a"/><path d="M46 70c4-22 20-36 38-34-4 18-20 30-38 34z" fill="#4f7244"/><path d="M46 72C46 46 38 24 22 12c-4 22 6 46 24 60z" fill="#3f5e3c"/><path d="M46 72c2-26 14-46 32-54 0 24-12 44-32 54z" fill="#6d8a5a"/><path d="M46 74c-8-12-22-16-34-10 8 10 22 14 34 10z" fill="#4f7244"/></g><path d="M20 76h52l-6 40c0 2-2 4-4 4H30c-2 0-4-2-4-4z" fill="#b4643c"/><path d="M18 72h56v8H18z" fill="#c97a4e"/><path d="M26 82h40" stroke="#9a5232" stroke-width="2" opacity=".5"/></svg>';
+row.innerHTML=B.map(spine).join('')+`<div class="deco"><div class="stack"><i style="--c:#5b4a36;width:86px"></i><i style="--c:#7a3b2e;width:78px"></i><i style="--c:#3c4a3a;width:92px"></i></div>${POT}</div>`;
+row.addEventListener('click',e=>{const k=e.target.closest('.bk');if(k)open(k.dataset.id,{el:k})});
+const shelf3d=$('shelf3d'),wall=$('shelf');
+if(!reduce){wall.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=wall.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;shelf3d.style.transform=`rotateX(${4-y*4}deg) rotateY(${x*8}deg)`});wall.addEventListener('pointerleave',()=>shelf3d.style.transform='')}
+const nPoems=B.filter(b=>b.poem).reduce((s,b)=>s+(b.text.match(/^# /gm)||[]).length,0);
+$('facts').innerHTML=`<span><b>${bn(B.length)}</b>টি বই</span><span><b>${bn(B.filter(b=>!b.poem).length)}</b>টি গল্প</span><span><b>${bn(nPoems)}</b>টি কবিতা ও ছড়া</span><span>কোনো খরচ নেই</span>`;
+
+/* ---------- cards ---------- */
+function drawCards(){
+ const pos=LS.get('pb-pos',{});
+ const card=b=>{const p=pos[b.id];const pc=p?Math.round(p*100):0;return `<article class="card">
+  <button class="mc" data-id="${b.id}" style="--c:${b.c}" aria-label="${b.t} খুলুন"><span><b>${b.t}</b><small>${b.sa}</small></span></button>
+  <div><span class="kind">${b.kind}</span><h3>${b.t}</h3><p class="by">${b.a} · ${b.y.replace('প্রথম প্রকাশ ','')}</p><p class="d">${b.d}</p>
+  <div class="meta"><button class="read" data-id="${b.id}">${pc>3&&pc<95?'চালিয়ে যান':'পড়ুন'}</button><span class="tm">পড়তে লাগবে প্রায় ${bn(minutes(b))} মিনিট</span></div>
+  ${pc>3?`<div class="bar0" aria-label="${bn(pc)}% পড়া হয়েছে"><i style="width:${pc}%"></i></div>`:''}</div></article>`};
+ $('cards').innerHTML=B.filter(b=>!b.poem).map(card).join('');$('cards2').innerHTML=B.filter(b=>b.poem).map(card).join('');
+}
+drawCards();
+for(const g of ['cards','cards2'])$(g).addEventListener('click',e=>{const k=e.target.closest('[data-id]');if(!k)return;const c=k.closest('.card').querySelector('.mc');open(k.dataset.id,{cover:c,focus:k})});
+$('startRead').onclick=()=>startBook('kabuli');
+$('on-rabi').textContent='এই তাকে: '+B.filter(b=>b.au==='rabi').map(b=>b.t).join(', ');
+$('on-sukumar').textContent='এই তাকে: '+B.filter(b=>b.au==='sukumar').map(b=>b.t).join(', ');
+
+/* ---------- paper sounds (generated, no files) ---------- */
+let actx=null,noise=null,soundOn=LS.get('pb-snd',true);
+function ac(){
+ if(!actx){try{const C=window.AudioContext||window.webkitAudioContext;actx=new C();const len=actx.sampleRate*1.2;noise=actx.createBuffer(1,len,actx.sampleRate);const d=noise.getChannelData(0);let b0=0,b1=0,b2=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;b0=.997*b0+w*.029;b1=.985*b1+w*.032;b2=.95*b2+w*.048;d[i]=(b0+b1+b2+w*.18)*.55}}catch(e){actx=null}}
+ if(actx&&actx.state==='suspended')actx.resume();return actx;
+}
+function burst(t,dur,type,f0,f1,q,peak,atk){
+ const a=actx,s=a.createBufferSource();s.buffer=noise;const f=a.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ const g=a.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+atk);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ s.connect(f).connect(g).connect(a.destination);s.start(t,Math.random()*.6);s.stop(t+dur+.05);
+}
+function pageSound(){
+ if(!soundOn||reduce&&false)return;const a=ac();if(!a)return;const t=a.currentTime+.01,v=.85+Math.random()*.3;
+ burst(t,.34,'bandpass',1100*v,3600*v,.8,.22,.05);
+ burst(t+.18,.36,'bandpass',3000*v,1500*v,.7,.14,.08);
+ for(let i=0;i<4;i++)burst(t+.04+Math.random()*.4,.035,'highpass',3500+Math.random()*2500,0,.7,.05+Math.random()*.05,.004);
+ burst(t+.6,.12,'lowpass',900,300,.6,.3,.012);
+}
+function coverSound(){
+ if(!soundOn)return;const a=ac();if(!a)return;const t=a.currentTime+.01;
+ burst(t,.5,'bandpass',600,1800,.6,.12,.12);
+ burst(t+.62,.2,'lowpass',380,120,.7,.55,.01);
+}
+const SND_ON='<svg width="20" height="18" viewBox="0 0 20 18"><path d="M2 6.5h3.5L10 2.5v13l-4.5-4H2z" fill="currentColor"/><path d="M13 5.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M15.5 3c2 1.7 3 3.7 3 6s-1 4.3-3 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+const SND_OFF='<svg width="20" height="18" viewBox="0 0 20 18"><path d="M2 6.5h3.5L10 2.5v13l-4.5-4H2z" fill="currentColor"/><path d="M13.5 6.5l5 5M18.5 6.5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+function drawSnd(){const b=$('snd');b.innerHTML=soundOn?SND_ON:SND_OFF;b.setAttribute('aria-pressed',soundOn);b.setAttribute('aria-label',soundOn?'পাতার শব্দ বন্ধ করুন':'পাতার শব্দ চালু করুন')}
+drawSnd();
+$('snd').onclick=()=>{soundOn=!soundOn;LS.set('pb-snd',soundOn);drawSnd();if(soundOn)pageSound()};
+
+/* ---------- reader ---------- */
+const ov=$('ov'),fly=$('fly'),rd=$('rd'),pl=$('pl'),pr=$('pr'),bookv=$('bookv');
+let cur=null,pages=[],idx=0,spread=true,W=0,H=0,fs=LS.get('pb-fs',17),busy=false,lastFocus=null;
+const cover=b=>`<div class="cv" style="--c:${b.c}"><div class="fr">${ORN}<b>${b.t}</b><span>${b.a}</span>${ORN}</div></div>`;
+function layout(){
+ const vw=innerWidth,short=innerHeight<540,avH=innerHeight-(short?132:150);
+ H=Math.min(avH,720);W=Math.round(H*.7);
+ if(short&&vw>=600){spread=true;W=Math.min(Math.floor((vw-60)/2),Math.round(H*.95))}
+ else if(short){spread=false;W=Math.min(vw-28,Math.round(H*1.2))}
+ else if(vw>=2*W+60)spread=true;
+ else if(vw>=760){spread=true;W=Math.floor((vw-60)/2);H=Math.min(avH,Math.round(W/.7))}
+ else{spread=false;W=Math.min(vw-36,Math.round(avH*.7));H=Math.min(avH,Math.round(W/.68))}
+ const fz=Math.max(14,Math.min(23,fs-(W<360?2:0)));
+ for(const el of [rd,$('measure'),fly])el.style.cssText+=`;--W:${W}px;--H:${H}px;--fs:${fz}px`;
+ bookv.classList.toggle('one',!spread);pl.style.display=spread?'':'none';
+}
+function blocks(b){return b.text.trim().split(/\n\s*\n/).map(ch=>ch.startsWith('# ')?{t:'h',x:ch.slice(2)}:b.poem?{t:'s',x:ch.split('\n')}:{t:'p',x:ch.replace(/\n/g,' ')})}
+function paginate(bl){
+ const box=$('mpc'),out=[];box.innerHTML='';
+ const fits=()=>box.scrollHeight<=box.clientHeight+1,flush=()=>{if(box.childNodes.length){out.push(box.innerHTML);box.innerHTML=''}};
+ for(const k of bl){
+  if(k.t==='h'){const h=document.createElement('h3');h.textContent=k.x;if(box.childNodes.length)flush();box.appendChild(h);continue}
+  if(k.t==='p'){const ws=k.x.split(' ');let p=document.createElement('p');box.appendChild(p);let s='';
+   for(let i=0;i<ws.length;i++){const n=s?s+' '+ws[i]:ws[i];p.textContent=n;if(fits()){s=n;continue}
+    if(s){p.textContent=s;flush();p=document.createElement('p');p.className='cont';box.appendChild(p);s='';i--}
+    else if(box.childNodes.length>1){box.removeChild(p);flush();box.appendChild(p);i--}
+    else{s=n}}
+   continue}
+  let st=document.createElement('div');st.className='st';box.appendChild(st);
+  for(let i=0;i<k.x.length;i++){const l=document.createElement('div');l.className='l';l.textContent=k.x[i];st.appendChild(l);
+   if(!fits()&&st.childNodes.length>1){st.removeChild(l);flush();st=document.createElement('div');st.className='st';box.appendChild(st);i--}
+   else if(!fits()&&box.childNodes.length>1){st.removeChild(l);box.removeChild(st);flush();st=document.createElement('div');st.className='st';box.appendChild(st);i--}}
+ }
+ flush();return out;
+}
+function build(b){
+ pages=[];
+ if(spread)pages.push({cls:'ep',html:'<div class="exl"><span>এই বইটি</span><b>পাতাবাহার</b><span>পাঠাগারের সংগ্রহ থেকে</span></div>'});
+ pages.push({cls:'',html:`<div class="tt"><p class="ta">${b.a}</p><h3>${b.t}</h3>${ORN}<p class="ty">${b.y}</p><p class="tlb">পাতাবাহার</p></div>`});
+ let n=1;
+ paginate(blocks(b)).forEach(h=>pages.push({cls:'',html:h,num:n++}));
+ const nx=B[(B.indexOf(b)+1)%B.length];
+ pages.push({cls:'',num:n,html:`<div class="end">${ORN}<p class="fin">সমাপ্ত</p><p class="sm">${b.a} · ${b.t}</p><button type="button" data-next="${nx.id}">এরপর পড়ুন: ${nx.t}</button></div>`});
+ if(spread&&pages.length%2)pages.push({cls:'',html:''});
+}
+function fill(el,i,side){const p=pages[i];el.className='pg '+side+(p&&p.cls?' '+p.cls:'');el.innerHTML=p?`<div class="pc">${p.html}</div>${p.num?`<div class="pn">${bn(p.num)}</div>`:''}`:''}
+const lastIdx=()=>spread?pages.length-2:pages.length-1;
+function render(){if(spread){fill(pl,idx,'l');fill(pr,idx+1,'r')}else fill(pr,idx,'r');meta()}
+let reflowed=0;function checkFit(){if(!cur||busy||reflowed>2)return;const bad=[...bookv.querySelectorAll('.pc')].some(c=>c.scrollHeight>c.clientHeight+2);if(bad){reflowed++;refit()}}
+function meta(){
+ const tot=pages[pages.length-1].num||pages[pages.length-2].num;
+ const seen=pages.slice(0,idx+(spread?2:1)).reduce((m,p)=>p.num||m,0);
+ $('pgno').textContent=seen?`পৃষ্ঠা ${bn(seen)} / ${bn(tot)}`:'শুরু';
+ $('pbar').style.width=(idx/Math.max(1,lastIdx())*100)+'%';
+ $('bp').disabled=idx<=0;$('bn').disabled=idx>=lastIdx();
+ const fr=idx/Math.max(1,lastIdx());bookv.style.setProperty('--ewl',(2+fr*7).toFixed(1)+'px');bookv.style.setProperty('--ewr',(2+(1-fr)*7).toFixed(1)+'px');
+ if(cur){const o=LS.get('pb-pos',{});o[cur.b.id]=idx>=lastIdx()?1:idx/pages.length;LS.set('pb-pos',o)}
+}
+function mkLeaf(left,origin,front,back,start){
+ const lf=document.createElement('div');lf.className='leaf';lf.style.left=left+'px';lf.style.transformOrigin=origin;
+ lf.innerHTML='<div class="f"><div class="pg"></div></div><div class="b"><div class="pg"></div></div>';
+ front(lf.querySelector('.f .pg'));back(lf.querySelector('.b .pg'));
+ lf.style.transform=`rotateY(${start}deg)`;bookv.appendChild(lf);lf.offsetWidth;return lf;
+}
+function mkCast(left,dir){const c=document.createElement('div');c.className='cast';c.style.left=left+'px';c.style.background=`linear-gradient(${dir},rgba(60,40,15,.22),rgba(60,40,15,0) 55%)`;bookv.appendChild(c);return c}
+const settle=el=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};el.addEventListener('transitionend',f,{once:true});setTimeout(f,1000)});
+const frames=n=>new Promise(r=>{const s=()=>--n?requestAnimationFrame(s):r();requestAnimationFrame(s)});
+async function flip(dir){
+ if(busy||!cur)return;const step=spread?2:1,ni=idx+dir*step,i=idx;
+ if(ni<0||ni>lastIdx())return;
+ pageSound();
+ if(reduce){idx=ni;render();return}
+ busy=true;let lf,to,after=null,cast=null;
+ if(spread){
+  if(dir>0){lf=mkLeaf(W,'left center',e=>fill(e,i+1,'r'),e=>fill(e,i+2,'l'),0);fill(pr,i+3,'r');to=-180;after=()=>fill(pl,i+2,'l');cast=mkCast(W,'90deg')}
+  else{lf=mkLeaf(0,'right center',e=>fill(e,i,'l'),e=>fill(e,i-1,'r'),0);fill(pl,i-2,'l');to=180;after=()=>fill(pr,i-1,'r');cast=mkCast(0,'270deg')}
+ }else{
+  if(dir>0){lf=mkLeaf(0,'left center',e=>fill(e,i,'r'),e=>{e.className='pg l'},0);fill(pr,i+1,'r');to=-180}
+  else{lf=mkLeaf(0,'left center',e=>fill(e,i-1,'r'),e=>{e.className='pg l'},-180);to=0;after=()=>fill(pr,i-1,'r')}
+ }
+ lf.classList.add(lf.style.transformOrigin.startsWith('left')?'hl':'hr','go');
+ await frames(1);
+ lf.style.transform=`rotateY(${to}deg)`;
+ await settle(lf);
+ if(after)after();idx=ni;meta();
+ await frames(2);lf.remove();cast&&cast.remove();busy=false;checkFit();
+}
+function tf(x,y,s,z,ry){return `translate(${x-W/2}px,${y-H/2}px) scale(${s}) translateZ(${z}px) rotateY(${ry}deg)`}
+function visRect(el){const r=el&&el.getBoundingClientRect();return r&&r.width&&r.bottom>0&&r.top<innerHeight?r:null}
+function srcPose(src){
+ if(src.rect)return {r:src.rect,ry:0,z:0};
+ const sp=visRect(src.el);if(sp)return {r:sp,ry:90,z:-W/2};
+ const cv=visRect(src.cover);if(cv)return {r:cv,ry:0,z:0};
+ return {r:{left:innerWidth/2-W*.15,top:innerHeight+30,width:W*.3,height:H*.3},ry:0,z:0};
+}
+/* src: {el: shelf spine} | {cover: card cover} | {rect, back} from the 3D shelf */
+async function open(id,src={}){
+ if(cur||busy)return;const b=B.find(x=>x.id===id);if(!b)return;
+ ac();cur={b,src};lastFocus=src.focus||src.cover||src.el||null;busy=true;
+ try{await Promise.race([fontsReady.then(()=>document.fonts.ready),wait(2500)])}catch(e){}
+ layout();build(b);
+ const sv=LS.get('pb-pos',{})[id];idx=sv&&sv<1?Math.round(sv*pages.length):0;if(spread)idx-=idx%2;idx=Math.max(0,Math.min(idx,lastIdx()));
+ $('rt').textContent=b.t;$('ra').textContent=b.a+' · '+b.y.replace('প্রথম প্রকাশ ','');
+ bookv.style.setProperty('--c',b.c);fly.style.setProperty('--c',b.c);
+ fly.style.setProperty('--t',Math.round(H*b.w/b.h)+'px');
+ $('flyc').innerHTML=cover(b);
+ ov.classList.add('on');document.body.style.overflow='hidden';render();
+ const pR=pr.getBoundingClientRect(),tx=pR.left+pR.width/2,ty=pR.top+pR.height/2;
+ const P=srcPose(src);cur.pose=P;
+ fly.style.visibility='';fly.style.transition='none';
+ fly.style.transform=tf(P.r.left+P.r.width/2,P.r.top+P.r.height/2,P.r.height/H,P.z,P.ry);
+ const hideEl=P.ry===90?src.el:(src.rect?null:src.cover);cur.hideEl=hideEl;
+ if(hideEl)hideEl.style.visibility='hidden';fly.offsetWidth;
+ ov.classList.add('dim');fly.style.transition='';fly.style.transform=tf(tx,ty,1,0,0);
+ await wait(reduce?0:1050);
+ rd.classList.add('on');
+ if(!reduce){
+  coverSound();
+  const lf=mkLeaf(spread?W:0,'left center',e=>{e.outerHTML=cover(b)},e=>{e.outerHTML='<div class="inside"></div>'},0);
+  fly.style.visibility='hidden';
+  lf.style.transition='transform .95s cubic-bezier(.45,.08,.25,1), opacity .3s .65s';lf.style.transform='rotateY(-180deg)';if(!spread)lf.style.opacity='0';
+  await wait(1000);lf.remove();
+ }else fly.style.visibility='hidden';
+ busy=false;reflowed=0;checkFit();$('cls').focus({preventScroll:true});
+}
+async function close(){
+ if(!cur||busy)return;busy=true;const {src,hideEl}=cur;
+ rd.classList.remove('on');
+ const pR=pr.getBoundingClientRect();
+ fly.style.transition='none';fly.style.transform=tf(pR.left+pR.width/2,pR.top+pR.height/2,1,0,0);fly.style.visibility='';fly.offsetWidth;
+ const P=src.rect?{r:src.rect,ry:0,z:0}:srcPose(src);
+ fly.style.transition='';fly.style.transform=tf(P.r.left+P.r.width/2,P.r.top+P.r.height/2,P.r.height/H,P.z,P.ry);ov.classList.remove('dim');
+ await wait(reduce?0:1000);
+ if(hideEl)hideEl.style.visibility='';ov.classList.remove('on');document.body.style.overflow='';
+ fly.style.visibility='hidden';cur=null;busy=false;drawCards();
+ if(src.back)src.back();
+ lastFocus&&document.contains(lastFocus)&&lastFocus.focus({preventScroll:true});
+}
+function refit(){if(!cur)return;const f=idx/pages.length;layout();build(cur.b);idx=Math.round(f*pages.length);if(spread)idx-=idx%2;idx=Math.max(0,Math.min(idx,lastIdx()));render()}
+$('cls').onclick=close;$('bp').onclick=()=>flip(-1);$('bn').onclick=()=>flip(1);$('hp').onclick=()=>flip(-1);$('hn').onclick=()=>flip(1);
+$('fsm').onclick=()=>{fs=Math.max(14,fs-1);LS.set('pb-fs',fs);refit()};
+$('fsp').onclick=()=>{fs=Math.min(23,fs+1);LS.set('pb-fs',fs);refit()};
+bookv.addEventListener('click',async e=>{const n=e.target.closest('[data-next]');if(!n)return;const id=n.dataset.next;await close();setTimeout(()=>startBook(id),lib3d?900:0)});
+addEventListener('keydown',e=>{if(!cur)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')flip(1);else if(e.key==='ArrowLeft')flip(-1)});
+let tx0=null,ty0=null;$('desk').addEventListener('touchstart',e=>{tx0=e.touches[0].clientX;ty0=e.touches[0].clientY},{passive:true});
+$('desk').addEventListener('touchend',e=>{if(tx0==null)return;const dx=e.changedTouches[0].clientX-tx0,dy=e.changedTouches[0].clientY-ty0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))flip(dx<0?1:-1);tx0=null});
+try{document.fonts.addEventListener('loadingdone',()=>{if(cur&&!busy)refit()})}catch(e){}
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(cur&&!busy)refit()},200)});
+
+/* ---------- today's line ---------- */
+const LINES=[
+ {x:'সেও যে আমিও সে, সেও পিতা আমিও পিতা।',b:'kabuli',s:'কাবুলিওয়ালা · রবীন্দ্রনাথ ঠাকুর'},
+ {x:'পৃথিবীতে কে কাহার।',b:'postmaster',s:'পোস্টমাস্টার · রবীন্দ্রনাথ ঠাকুর'},
+ {x:'মা, এখন আমার ছুটি হয়েছে মা, এখন আমি বাড়ি যাচ্ছি।',b:'chhuti',s:'ছুটি · রবীন্দ্রনাথ ঠাকুর'},
+ {x:'যাহা ছিল নিয়ে গেল সোনার তরী।',b:'rabi',s:'সোনার তরী · নির্বাচিত কবিতা'},
+ {x:'ছায়াসুনিবিড় শান্তির নীড় ছোটো ছোটো গ্রামগুলি।',b:'rabi',s:'দুই বিঘা জমি · নির্বাচিত কবিতা'},
+ {x:'তুমি মহারাজ সাধু হলে আজ, আমি আজ চোর বটে!',b:'rabi',s:'দুই বিঘা জমি · নির্বাচিত কবিতা'},
+ {x:'গোঁফের আমি গোঁফের তুমি, তাই দিয়ে যায় চেনা।',b:'abol',s:'গোঁফচুরি · আবোল তাবোল'},
+ {x:'আয় রে তবে ভুলের ভবে অসম্ভবের ছন্দেতে।',b:'abol',s:'আবোল তাবোল · সুকুমার রায়'},
+ {x:'রামগরুড়ের বাসা ধমক দিয়ে ঠাসা, হাসির হাওয়া বন্ধ সেথায়।',b:'abol',s:'রামগরুড়ের ছানা · আবোল তাবোল'}
+];
+const dnow=new Date();let qi=Math.floor((dnow-dnow.getTimezoneOffset()*6e4)/864e5)%LINES.length;
+function drawLine(){const L=LINES[qi];$('qtext').textContent=L.x;$('qsrc').textContent='— '+L.s}
+drawLine();
+$('qnext').onclick=()=>{qi=(qi+1)%LINES.length;const q=$('qtext');q.style.opacity=0;setTimeout(()=>{drawLine();q.style.opacity=1},180)};
+$('qtext').style.transition='opacity .18s';
+$('qopen').onclick=()=>startBook(LINES[qi].b);
+
+/* ---------- 3D shelf (Three.js) ---------- */
+var lib3d=null;
+function startBook(id){
+ const host=$('three');
+ if(lib3d&&visRect(host))return lib3d.pull(id);
+ const sp=row.querySelector(`[data-id="${id}"]`);
+ open(id,visRect(sp)?{el:sp}:{});
+}
+(async()=>{
+ const hero=$('top'),host=$('three'),wideMQ=matchMedia('(min-width:1101px)');
+ if(!window.Lib3D||!Lib3D.supported())return;
+ hero.classList.add('has3d');
+ let ok=false;
+ try{
+  const h=new Date().getHours(),autoMood=h>=5&&h<11?'morning':h>=11&&h<16?'noon':h>=16&&h<19?'dusk':'night';
+  let mood=autoMood;try{mood=sessionStorage.getItem('pb-mood')||autoMood}catch(e){}
+  const mb=[...host.querySelectorAll('.moods button')],markMood=m=>mb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mood===m));
+  markMood(mood);
+  const api=await Lib3D.init({host,books:B,reduce,fontsReady,tip:$('tip3'),mood,
+   onHover:()=>host.querySelector('.hint3').classList.add('gone'),
+   onPull:()=>{ac();host.querySelector('.hint3').classList.add('gone')},
+   onOpen:(id,rect,back)=>{ac();open(id,{rect,back})},
+   safeLeft:()=>{if(!wideMQ.matches)return 0;const t=hero.querySelector('.txt').getBoundingClientRect(),h=host.getBoundingClientRect();return t.right-h.left+28}});
+  ok=!!(api&&api.ready);if(ok){lib3d=api;window.__lib3d=api;mb.forEach(b=>b.onclick=()=>{markMood(b.dataset.mood);api.setMood(b.dataset.mood);try{sessionStorage.setItem('pb-mood',b.dataset.mood)}catch(e){}});wideMQ.addEventListener&&wideMQ.addEventListener('change',()=>api.reframe())}
+ }catch(e){ok=false}
+ if(ok)requestAnimationFrame(()=>host.classList.add('live'));
+ else hero.classList.remove('has3d');
+})();
+}
+</script>
+</body>
+</html>
